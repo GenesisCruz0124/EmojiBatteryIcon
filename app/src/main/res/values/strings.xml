@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emoji Battery Icon</string>
+    <string name="preview_description">Battery icon preview</string>
+    <string name="widget_icon_description">Emoji battery widget icon</string>
+    <string name="preview_label">%1$d%%</string>
+    <string name="label_choose_emoji">Choose an emoji</string>
+    <string name="hint_custom_emoji">Or type your own emoji</string>
+    <string name="action_use">Use</string>
+    <string name="label_colors_by_level">Ring color by battery level (tap to cycle)</string>
+    <string name="label_low">Low</string>
+    <string name="label_medium">Medium</string>
+    <string name="label_high">High</string>
+    <string name="label_show_percentage">Show percentage in notification text</string>
+    <string name="label_persistent_icon">Show persistent notification icon</string>
+    <string name="action_apply">Apply changes</string>
+    <string name="widget_hint">Tip: long-press your home screen, choose Widgets, and add "Emoji Battery Icon" to see your custom battery icon updating live.</string>
+</resources>
