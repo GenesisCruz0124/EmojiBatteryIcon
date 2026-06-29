@@ -13,6 +13,7 @@
     <string name="label_high">High</string>
     <string name="label_show_percentage">Show percentage in notification text</string>
     <string name="label_persistent_icon">Show persistent notification icon</string>
+    <string name="label_overlay_icon">Show floating icon near status bar (needs \"display over other apps\")</string>
     <string name="action_apply">Apply changes</string>
     <string name="widget_hint">Tip: long-press your home screen, choose Widgets, and add "Emoji Battery Icon" to see your custom battery icon updating live.</string>
 </resources>

@@ -32,6 +32,10 @@ class Prefs(context: Context) {
         get() = sp.getBoolean(KEY_SERVICE_ENABLED, false)
         set(value) = sp.edit { putBoolean(KEY_SERVICE_ENABLED, value) }
 
+    var overlayEnabled: Boolean
+        get() = sp.getBoolean(KEY_OVERLAY_ENABLED, false)
+        set(value) = sp.edit { putBoolean(KEY_OVERLAY_ENABLED, value) }
+
     fun colorForLevel(percent: Int): Int = when {
         percent <= LOW_THRESHOLD -> lowColor
         percent <= MEDIUM_THRESHOLD -> mediumColor
@@ -45,6 +49,7 @@ class Prefs(context: Context) {
         private const val KEY_MEDIUM_COLOR = "medium_color"
         private const val KEY_HIGH_COLOR = "high_color"
         private const val KEY_SERVICE_ENABLED = "service_enabled"
+        private const val KEY_OVERLAY_ENABLED = "overlay_enabled"
 
         const val DEFAULT_EMOJI = "🔋"
         const val LOW_THRESHOLD = 20

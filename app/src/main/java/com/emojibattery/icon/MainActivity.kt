@@ -1,8 +1,11 @@
 package com.emojibattery.icon
 
+import android.content.Intent
+import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
@@ -13,6 +16,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefs: Prefs
+    private var awaitingOverlayPermission = false
 
     private val palette = intArrayOf(
         0xFFE53935.toInt(), 0xFFFFB300.toInt(), 0xFF43A047.toInt(),
@@ -33,6 +37,7 @@ class MainActivity : AppCompatActivity() {
         populateEmojiGrid()
         setupColorButtons()
         binding.switchPersistentIcon.isChecked = prefs.serviceEnabled
+        binding.switchOverlayIcon.isChecked = prefs.overlayEnabled
         binding.switchShowPercentage.isChecked = prefs.showPercentage
         binding.editCustomEmoji.setText(prefs.emoji)
 
@@ -46,10 +51,17 @@ class MainActivity : AppCompatActivity() {
 
         binding.switchPersistentIcon.setOnCheckedChangeListener { _, checked ->
             prefs.serviceEnabled = checked
-            if (checked) {
-                BatteryIconService.start(this)
+            BatteryIconService.refresh(this, prefs)
+        }
+
+        binding.switchOverlayIcon.setOnCheckedChangeListener { switchView, checked ->
+            if (checked && !Settings.canDrawOverlays(this)) {
+                switchView.isChecked = false
+                awaitingOverlayPermission = true
+                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
             } else {
-                BatteryIconService.stop(this)
+                prefs.overlayEnabled = checked
+                BatteryIconService.refresh(this, prefs)
             }
         }
 
@@ -59,9 +71,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.buttonApply.setOnClickListener {
             BatteryWidgetProvider.updateAll(this)
-            if (prefs.serviceEnabled) {
-                BatteryIconService.start(this)
-            }
+            BatteryIconService.refresh(this, prefs)
             refreshPreview()
         }
 
@@ -70,6 +80,14 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (awaitingOverlayPermission) {
+            awaitingOverlayPermission = false
+            if (Settings.canDrawOverlays(this)) {
+                prefs.overlayEnabled = true
+                binding.switchOverlayIcon.isChecked = true
+                BatteryIconService.refresh(this, prefs)
+            }
+        }
         refreshPreview()
     }
 

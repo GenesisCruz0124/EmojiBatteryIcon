@@ -6,7 +6,8 @@ import android.content.Intent
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED && Prefs(context).serviceEnabled) {
+        val prefs = Prefs(context)
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED && (prefs.serviceEnabled || prefs.overlayEnabled)) {
             BatteryIconService.start(context)
         }
     }
